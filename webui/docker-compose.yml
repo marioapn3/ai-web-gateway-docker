@@ -1,0 +1,19 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+
+    ports:
+      - "3124:8080"
+
+    environment:
+      - WEBUI_AUTH=True
+      - ENABLE_SIGNUP=True
+
+    volumes:
+      - open-webui:/app/backend/data
+
+    restart: unless-stopped
+
+volumes:
+  open-webui:

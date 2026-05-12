@@ -1,0 +1,28 @@
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm-database:main-latest
+    container_name: litellm
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgresql://litellm:litellm_password@postgres:5432/litellm
+      LITELLM_MASTER_KEY: sk-admin-key
+      LITELLM_SALT_KEY: sk-super-secret-salt
+      STORE_MODEL_IN_DB: "True"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: litellm-postgres
+    environment:
+      POSTGRES_DB: litellm
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: litellm_password
+    volumes:
+      - litellm_postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  litellm_postgres_data:
